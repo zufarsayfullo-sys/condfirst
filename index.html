@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals & Time Clauses Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating shapes animation */
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .shape:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: white;
+            top: 20%;
+            left: 70%;
+            animation-delay: 1s;
+            transform: rotate(45deg);
+        }
+
+        .shape:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            background: white;
+            top: 50%;
+            left: 50%;
+            animation-delay: 3s;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            z-index: 10;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h1 {
+            color: #e73c7e;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.5em;
+            color: #ee7752;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar-correct {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .progress-bar-incorrect {
+            height: 100%;
+            background: linear-gradient(90deg, #c0392b, #e74c3c);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 0 0 3px white;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #e73c7e;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+            border-color: #e73c7e;
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.2);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #e73c7e 0%, #ee7752 100%);
+            color: white;
+            border-color: #e73c7e;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.4);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: white;
+            border-color: #c0392b;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e73c7e 0%, #ee7752 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.3);
+            min-width: 120px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 60, 126, 0.4);
+        }
+
+        button:disabled {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .results {
+            text-align: center;
+            display: none;
+        }
+
+        .results h2 {
+            color: #e73c7e;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .score {
+            font-size: 3em;
+            color: #27ae60;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .score.fail {
+            color: #e74c3c;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen p {
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #555;
+        }
+
+        .start-button {
+            font-size: 1.3em;
+            padding: 15px 50px;
+            margin-top: 20px;
+        }
+
+        .quiz-content {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e73c7e;
+            box-shadow: 0 0 10px rgba(231, 60, 126, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating shapes for background animation -->
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+
+    <div class="container">
+        <h1>Conditionals & Time Clauses Quiz</h1>
+        
+        <div class="start-screen" id="startScreen">
+            <p>Test your knowledge of conditional sentences!</p>
+            <p>📝 10 questions per attempt</p>
+            <p>⏱️ 5 minutes to complete</p>
+            <p>🎯 Choose the correct form to complete each sentence</p>
+            
+            <div class="form-group">
+                <label for="studentName">Your Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your name" required>
+            </div>
+            
+            <button class="start-button" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div class="quiz-content" id="quizContent">
+            <div class="timer" id="timer">Time: 5:00</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar-correct" id="progressBarCorrect"></div>
+                <div class="progress-bar-incorrect" id="progressBarIncorrect"></div>
+                <div class="progress-text" id="progressText">0/10</div>
+            </div>
+
+            <div class="question-container" id="questionContainer">
+                <div class="question-number" id="questionNumber">Question 1</div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                <button id="nextBtn" onclick="nextQuestion()">Next</button>
+                <button id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <h2>Quiz Completed!</h2>
+            <div class="score" id="finalScore"></div>
+            <p id="resultMessage"></p>
+            <button onclick="location.reload()">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questionBank = [
+            {q: "Who ___ the class if the teacher doesn't come?", options: ["hold", "will hold", "holds", "holding"], correct: "will hold"},
+            {q: "You should wash your hands ___ you have lunch.", options: ["if", "before", "when", "after"], correct: "before"},
+            {q: "Who ___ the lesson if the professor doesn't come?", options: ["hold", "will hold", "holds", "holding"], correct: "will hold"},
+            {q: "I'll let you know ___ I have any problems.", options: ["as soon", "if", "when", "before"], correct: "if"},
+            {q: "Give me a call ___ you are here.", options: ["which", "as soon as", "if", "before"], correct: "as soon as"},
+            {q: "If it ___ tomorrow, we will cancel the picnic.", options: ["rain", "rains", "will rain", "rained"], correct: "rains"},
+            {q: "I will call you ___ I arrive at the airport.", options: ["if", "before", "as soon as", "until"], correct: "as soon as"},
+            {q: "We ___ start the meeting when everyone arrives.", options: ["will", "would", "can", "might"], correct: "will"},
+            {q: "If you ___ hard, you will pass the exam.", options: ["study", "will study", "studied", "studying"], correct: "study"},
+            {q: "Please wait here ___ I come back.", options: ["if", "when", "until", "as soon as"], correct: "until"},
+            {q: "She will be happy ___ she hears the good news.", options: ["if", "when", "before", "until"], correct: "when"},
+            {q: "If they ___ the invitation, they will attend the party.", options: ["accept", "will accept", "accepts", "accepting"], correct: "accept"},
+            {q: "I'll finish my homework ___ I watch TV.", options: ["if", "after", "before", "when"], correct: "before"},
+            {q: "What ___ you do if you win the lottery?", options: ["will", "would", "do", "did"], correct: "will"},
+            {q: "Call me ___ you need any help.", options: ["before", "until", "if", "as soon as"], correct: "if"},
+            {q: "If she ___ the train, she will be late.", options: ["miss", "misses", "will miss", "missed"], correct: "misses"},
+            {q: "We will leave ___ the rain stops.", options: ["if", "before", "when", "until"], correct: "when"},
+            {q: "If you ___ to the party, you will meet my friends.", options: ["come", "will come", "comes", "coming"], correct: "come"},
+            {q: "I'll send you the documents ___ I receive them.", options: ["if", "before", "as soon as", "until"], correct: "as soon as"},
+            {q: "She ___ angry if you tell her the truth.", options: ["is", "will be", "be", "was"], correct: "will be"},
+            {q: "If he ___ enough money, he will buy a new car.", options: ["have", "has", "will have", "had"], correct: "has"},
+            {q: "Wait here ___ I return from the meeting.", options: ["if", "when", "until", "before"], correct: "until"},
+            {q: "If you ___ quickly, you will catch the bus.", options: ["run", "will run", "runs", "running"], correct: "run"},
+            {q: "I'll help you ___ you ask me nicely.", options: ["before", "until", "if", "when"], correct: "if"},
+            {q: "They will start the game ___ the coach arrives.", options: ["if", "before", "when", "until"], correct: "when"},
+            {q: "If it ___ cold tonight, I will wear a jacket.", options: ["is", "will be", "be", "was"], correct: "is"},
+            {q: "Please turn off the lights ___ you leave the room.", options: ["if", "before", "after", "until"], correct: "before"},
+            {q: "What ___ happen if we miss the deadline?", options: ["will", "would", "do", "did"], correct: "will"},
+            {q: "If she ___ her keys, she won't be able to enter.", options: ["forget", "forgets", "will forget", "forgot"], correct: "forgets"},
+            {q: "I'll stay at home ___ the weather improves.", options: ["if", "before", "when", "until"], correct: "until"},
+            {q: "If you ___ me your number, I will call you.", options: ["give", "will give", "gives", "giving"], correct: "give"},
+            {q: "We will go to the beach ___ it's sunny tomorrow.", options: ["if", "when", "before", "until"], correct: "if"},
+            {q: "She ___ disappointed if you don't come to her party.", options: ["is", "will be", "be", "was"], correct: "will be"},
+            {q: "If they ___ early, they will get good seats.", options: ["arrive", "will arrive", "arrives", "arriving"], correct: "arrive"},
+            {q: "I'll read the book ___ I go to bed.", options: ["if", "after", "before", "until"], correct: "before"},
+            {q: "Who ___ take care of the children if we go out?", options: ["will", "would", "can", "could"], correct: "will"},
+            {q: "If you ___ water to 100°C, it boils.", options: ["heat", "will heat", "heats", "heated"], correct: "heat"},
+            {q: "Please stay ___ the doctor sees you.", options: ["if", "when", "until", "before"], correct: "until"},
+            {q: "If he ___ the answer, he will raise his hand.", options: ["know", "knows", "will know", "knew"], correct: "knows"},
+            {q: "I'll make dinner ___ you get home from work.", options: ["if", "before", "after", "until"], correct: "before"},
+            {q: "What ___ we do if the store is closed?", options: ["will", "would", "do", "can"], correct: "will"},
+            {q: "If you ___ loudly, everyone will hear you.", options: ["speak", "will speak", "speaks", "speaking"], correct: "speak"},
+            {q: "We will have lunch ___ the meeting finishes.", options: ["if", "before", "after", "until"], correct: "after"},
+            {q: "She ___ upset if you cancel the plans.", options: ["is", "will be", "be", "was"], correct: "will be"},
+            {q: "If it ___ tomorrow, we will build a snowman.", options: ["snow", "snows", "will snow", "snowed"], correct: "snows"},
+            {q: "I'll wait here ___ you come back.", options: ["if", "when", "until", "before"], correct: "until"},
+            {q: "If you ___ exercise regularly, you will stay healthy.", options: ["do", "will do", "does", "doing"], correct: "do"},
+            {q: "Call me ___ you arrive safely.", options: ["if", "before", "as soon as", "until"], correct: "as soon as"},
+            {q: "They ___ the project if they have enough time.", options: ["finish", "will finish", "finishes", "finished"], correct: "will finish"},
+            {q: "If she ___ the instructions, she will make a mistake.", options: ["ignore", "ignores", "will ignore", "ignored"], correct: "ignores"},
+            {q: "I'll take an umbrella ___ it rains later.", options: ["if", "when", "before", "after"], correct: "if"},
+            {q: "We will celebrate ___ we win the championship.", options: ["if", "when", "before", "until"], correct: "if"},
+            {q: "What ___ you eat if you're not hungry?", options: ["will", "would", "do", "can"], correct: "will"},
+            {q: "If you ___ your password, you can reset it online.", options: ["forget", "will forget", "forgets", "forgot"], correct: "forget"},
+            {q: "She will finish her work ___ she goes home.", options: ["if", "when", "before", "after"], correct: "before"},
+            {q: "If he ___ to the gym regularly, he will get stronger.", options: ["go", "goes", "will go", "going"], correct: "goes"},
+            {q: "I'll buy a new laptop ___ I save enough money.", options: ["if", "before", "when", "until"], correct: "when"},
+            {q: "They ___ surprised if they see the decorations.", options: ["are", "will be", "be", "were"], correct: "will be"},
+            {q: "If you ___ the recipe, the cake will taste better.", options: ["follow", "will follow", "follows", "following"], correct: "follow"},
+            {q: "We will leave ___ everyone is ready.", options: ["if", "before", "when", "until"], correct: "when"}
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let correctAnswers = 0;
+        let timerInterval;
+        let timeLeft = 300; // 5 minutes in seconds
+        let studentName = "";
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName');
+            
+            studentName = nameInput.value.trim();
+            
+            if (!studentName) {
+                alert('Please enter your name before starting the quiz.');
+                return;
+            }
+
+            currentQuestions = shuffleArray(questionBank).slice(0, 10);
+            answers = new Array(10).fill(null);
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizContent').style.display = 'block';
+            
+            displayQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function displayQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+            document.getElementById('questionText').textContent = question.q;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach(option => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.textContent = option;
+                if (answers[currentQuestionIndex] === option) {
+                    div.classList.add('selected');
+                }
+                div.onclick = () => selectOption(option);
+                optionsContainer.appendChild(div);
+            });
+            
+            updateNavigationButtons();
+            updateProgressBar();
+        }
+
+        function selectOption(option) {
+            answers[currentQuestionIndex] = option;
+            displayQuestion();
+        }
+
+        function updateProgressBar() {
+            const answered = answers.filter(a => a !== null).length;
+            
+            // Count correct and incorrect answers so far
+            let correct = 0;
+            let incorrect = 0;
+            
+            for (let i = 0; i < answers.length; i++) {
+                if (answers[i] !== null) {
+                    if (answers[i] === currentQuestions[i].correct) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                }
+            }
+            
+            const correctPercentage = (correct / 10) * 100;
+            const incorrectPercentage = (incorrect / 10) * 100;
+            
+            document.getElementById('progressBarCorrect').style.width = correctPercentage + '%';
+            document.getElementById('progressBarIncorrect').style.width = incorrectPercentage + '%';
+            document.getElementById('progressText').textContent = `${answered}/10 (✓${correct} ✗${incorrect})`;
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === 9) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            correctAnswers = 0;
+            for (let i = 0; i < currentQuestions.length; i++) {
+                if (answers[i] === currentQuestions[i].correct) {
+                    correctAnswers++;
+                }
+            }
+            
+            const score = (correctAnswers / 10) * 100;
+            const timeTaken = 300 - timeLeft;
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+            
+            sendToGoogleSheets(score, `${minutes}:${seconds.toString().padStart(2, '0')}`);
+            
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            const scoreElement = document.getElementById('finalScore');
+            scoreElement.textContent = `${correctAnswers}/10 (${score}%)`;
+            
+            if (score >= 70) {
+                scoreElement.className = 'score';
+                document.getElementById('resultMessage').textContent = 'Great job! You passed! 🎉';
+            } else {
+                scoreElement.className = 'score fail';
+                document.getElementById('resultMessage').textContent = 'Keep practicing! You can do better! 💪';
+            }
+        }
+
+        function sendToGoogleSheets(score, timeTaken) {
+            const formData = new FormData();
+            formData.append('name', studentName);
+            formData.append('score', score);
+            formData.append('correctAnswers', correctAnswers);
+            formData.append('timeTaken', timeTaken);
+            formData.append('date', new Date().toLocaleString());
+            formData.append('quizType', 'Conditionals & Time Clauses');
+            
+            // Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzvhd9K2CVC9_EPkhAEYFDp8K1CBpGUWNrEAEVC4w4Q8eHh5uDFO_aaKPMcH-Tajv5U/exec';
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => console.log('Success!', response))
+            .catch(error => console.error('Error!', error.message));
+        }
+    </script>
+</body>
+</html>
